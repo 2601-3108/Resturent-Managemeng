@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patel's Restaurant · Server dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/server">Patel&#39;s <span>Restaurant</span></a>
+  <a class="l" href="#floor">Floor</a><a class="l" href="#bills">Live bills</a><a class="l" href="#takeout">Takeout</a><a class="l" href="#res">Reservations</a>
+  <button class="ghost" id="logout" style="color:#fff">Sign out</button>
+</div></nav>
+
+<main class="band">
+<div class="wrap">
+  <form class="login" id="loginF" hidden>
+    <h2 style="width:100%">Server sign-in</h2>
+    <input id="staffKey" type="password" placeholder="Server key" aria-label="Server key" autocomplete="current-password">
+    <button class="btn">Sign in</button>
+    <p class="note" style="width:100%">Default demo key: <code>server123</code> (set SERVER_KEY on the server to change it).</p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="staffbar"><h1 style="font-size:clamp(30px,4vw,40px)">Floor &amp; table bills</h1><span class="note" id="updated"></span></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="split" id="floor">
+      <div>
+        <div class="floor" id="floorGrid" aria-label="Tables"></div>
+        <div class="section" id="bills">
+          <h2>Live bills by table</h2>
+          <p class="note">Every occupied table, what it has ordered, and its bill after 13% HST (18% gratuity included for parties of 6+).</p>
+          <div class="scroll" id="billTable"></div>
+        </div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"><p class="note">Select a table on the floor to seat guests, add items or close the bill.</p></aside>
+    </div>
+
+    <div class="section" id="takeout">
+      <h2>Takeout &amp; delivery orders</h2>
+      <div class="scroll" id="orderTable"></div>
+    </div>
+    <div class="section" id="res">
+      <h2>Upcoming reservations</h2>
+      <div class="scroll" id="resTable"></div>
+    </div>
+  </div>
+</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/common.js"></script>
+<script src="/static/server.js"></script>
+</body>
+</html>

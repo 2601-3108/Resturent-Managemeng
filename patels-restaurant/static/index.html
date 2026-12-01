@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patel's Restaurant · Order &amp; Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Patel&#39;s <span>Restaurant</span></a>
+  <a class="l" href="#thali">Unlimited thali</a><a class="l" href="#menu">Order</a><a class="l" href="#book">Book a table</a>
+  <button class="cartbtn" id="cartJump">Cart · <span id="navCount">0</span></button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Unlimited Gujarati thali, served fresh every day</h1>
+    <p>100% pure vegetarian Gujarati and Kathiyawadi meals. Dine in for the rotating unlimited thali, or order takeout thalis, tiffins and combos.</p>
+    <div class="today" id="today">Today's thali <b>…</b></div>
+    <div class="acts"><a href="#menu"><button class="btn">Order now</button></a><a href="#book"><button class="ghost">Book a table</button></a></div>
+    <div class="facts"><div><b>12 pm – 10 pm</b>open daily</div><div><b>Jain &amp; Swaminarayan</b>options available</div><div><b>Etobicoke</b>Toronto</div></div>
+  </div>
+  <svg class="scene" viewBox="0 0 600 500" role="img" aria-label="A steel thali with bowls of sabzi, dal, kadhi and sweet, rotlis and rice">
+    <defs>
+      <radialGradient id="steel" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".6" stop-color="#c9cbcc"/><stop offset="1" stop-color="#8e9193"/></radialGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2a516" stop-opacity=".55"/><stop offset="1" stop-color="#f2a516" stop-opacity="0"/></radialGradient>
+      <g id="katori"><ellipse cx="0" cy="8" rx="46" ry="16" fill="#6f7375"/><ellipse cx="0" cy="0" rx="46" ry="17" fill="url(#steel)"/><ellipse cx="0" cy="0" rx="38" ry="12" fill="currentColor"/><ellipse cx="-10" cy="-3" rx="12" ry="3" fill="#fff" opacity=".25"/></g>
+      <g id="rotli"><ellipse cx="0" cy="0" rx="58" ry="22" fill="#d9a55a"/><ellipse cx="0" cy="-2" rx="54" ry="19" fill="#ecc27f"/><circle cx="-18" cy="-4" r="4" fill="#b9793a" opacity=".6"/><circle cx="14" cy="2" r="3" fill="#b9793a" opacity=".6"/></g>
+    </defs>
+    <circle cx="300" cy="250" r="235" fill="url(#glow)"/>
+    <ellipse cx="300" cy="300" rx="270" ry="120" fill="#2b0a13" opacity=".55"/>
+    <ellipse cx="300" cy="282" rx="262" ry="118" fill="#7d8183"/>
+    <ellipse cx="300" cy="272" rx="262" ry="116" fill="url(#steel)"/>
+    <ellipse cx="300" cy="272" rx="236" ry="102" fill="#dfe1e1"/>
+    <use href="#katori" x="170" y="210" style="color:#d9622b"/>
+    <use href="#katori" x="268" y="192" style="color:#e2b23f"/>
+    <use href="#katori" x="366" y="196" style="color:#6f9a3c"/>
+    <use href="#katori" x="458" y="224" style="color:#f4e3a1"/>
+    <use href="#katori" x="138" y="292" style="color:#f2a516"/>
+    <use href="#rotli" x="300" y="318"/><use href="#rotli" x="306" y="306"/><use href="#rotli" x="300" y="294"/>
+    <path d="M400 300 q40-34 86-4 q-8 44-58 42 q-32-6-28-38z" fill="#fbf7ee"/>
+    <circle cx="430" cy="306" r="3" fill="#e2b23f"/><circle cx="452" cy="298" r="3" fill="#e2b23f"/>
+    <g fill="#f2a516"><circle cx="120" cy="100" r="6"/><circle cx="480" cy="88" r="5"/><circle cx="520" cy="150" r="4"/><circle cx="90" cy="170" r="4"/></g>
+  </svg>
+</div></header>
+
+<section class="band" id="thali"><div class="wrap">
+  <h2>Dine-in: the unlimited thali</h2>
+  <p style="max-width:70ch">A rotating daily feast for lunch and dinner, refilled at your table. Typical spread: sweets like Kesar Mango Ras or Dryfruit Kheer; sabzis like Guvar masala, Chhole Chana or Kaju Corn Palak; farsan like Spicy Khaman; fulka roti, puri, masala thepla, Bajri na Rotla, dal, rice, kadhi, khichdi, buttermilk, chutneys and papad.</p>
+  <div class="kpis" id="thaliPrices"></div>
+  <p class="note">Groups of 6 or more: 18% gratuity is added. Ask your server for Jain or Swaminarayan preparation (no onion, garlic or root vegetables). Seated already? Choose "At my table" in your cart to order extras straight to your bill.</p>
+</div></section>
+
+<section class="menu band" id="menu" style="padding-top:0"><div class="wrap">
+  <div>
+    <h2>Order takeout, delivery or extras</h2>
+    <div class="tools" id="cats"></div>
+    <div class="tools"><input class="search" id="q" type="search" placeholder="Search, e.g. paratha, tiffin" aria-label="Search the menu"></div>
+    <div class="grid" id="dishes"><p class="empty">Loading menu…</p></div>
+  </div>
+  <aside class="cart" id="cart" aria-label="Your order">
+    <h3>Your order</h3>
+    <div class="modes" role="group" aria-label="How do you want it?">
+      <button data-mode="pickup" aria-pressed="true">Pickup</button>
+      <button data-mode="delivery" aria-pressed="false">Delivery</button>
+      <button data-mode="table" aria-pressed="false">At my table</button>
+    </div>
+    <div id="lines"></div>
+    <div id="totals"></div>
+    <form id="checkout" novalidate hidden>
+      <div class="f" id="tableF" hidden><label for="cTable">Table number</label><select id="cTable"></select></div>
+      <div id="custF">
+        <div class="f"><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
+        <div class="f"><label for="cPhone">Phone</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="416 555 0134"></div>
+        <div class="f"><label for="cDiet">Preparation</label><select id="cDiet"></select></div>
+      </div>
+      <div class="f" id="addrF" hidden><label for="cAddr">Delivery address</label><input id="cAddr" autocomplete="street-address"></div>
+      <div class="f" id="noteF" hidden><label for="cNote">Note for the kitchen</label><input id="cNote" placeholder="e.g. Jain, less spicy"></div>
+      <div class="err" id="cErr" role="alert"></div>
+      <button class="btn" style="width:100%;margin-top:6px" id="placeBtn">Place order</button>
+    </form>
+    <div id="track"></div>
+    <form class="lookup" id="lookupF"><input id="lookupCode" placeholder="Track takeout order code" aria-label="Order code"><button class="ghost">Track</button></form>
+  </aside>
+</div></section>
+
+<section class="book band" id="book"><div class="wrap">
+  <div>
+    <h2>Book a table</h2>
+    <p>Reserve up to 30 days ahead, 12:00 pm to 9:00 pm. Groups of 6 or more have an 18% gratuity added to the bill.</p>
+    <div class="hours"><b>Hours</b><span>Daily, 12:00 pm – 10:00 pm</span><b>Address</b><span>Etobicoke, Toronto, ON</span></div>
+  </div>
+  <form id="bookF" novalidate>
+    <div class="two">
+      <div class="f"><label for="bName">Name</label><input id="bName"></div>
+      <div class="f"><label for="bPhone">Phone</label><input id="bPhone" type="tel"></div>
+      <div class="f"><label for="bDate">Date</label><input id="bDate" type="date"></div>
+      <div class="f"><label for="bTime">Time</label><select id="bTime"></select></div>
+      <div class="f"><label for="bSize">Guests</label><select id="bSize"></select></div>
+      <div class="f"><label for="bDiet">Preparation</label><select id="bDiet"></select></div>
+    </div>
+    <div class="f"><label for="bNote">Notes (occasion, high chair)</label><textarea id="bNote" rows="2"></textarea></div>
+    <div class="err" id="bErr" role="alert"></div>
+    <button class="btn" style="width:100%;margin-top:6px" id="bookBtn">Confirm booking</button>
+    <div id="bOk"></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><div class="logo">Patel&#39;s <span style="color:var(--gold)">Restaurant</span></div><div>Etobicoke, Toronto, ON</div><div class="note" style="color:#d8b8c2">Staff: <a href="/server" style="color:inherit">Server dashboard</a> · <a href="/admin" style="color:inherit">Admin</a></div></div>
+  <div style="max-width:52ch">Built by Jenish Patel · Python Flask + SQLite + JavaScript. Menu and prices are sample data.</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/common.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

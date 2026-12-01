@@ -1,0 +1,124 @@
+/* Patel's Restaurant - shared styles */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf4,#1c0f19);--ink:light-dark(#2a1224,#f7ece6);--soft:light-dark(#6d5563,#c9b3be);
+--card:light-dark(#ffffff,#2a1825);--line:light-dark(#ecdcd2,#45293b);
+--red:#b8401b;--plum:#5a1426;--gold:#f2a516;--ok:#2f7d4f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--red);color:#fff}.btn:hover{background:#962f12}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+nav{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.logo{font-family:"Rozha One",serif;font-size:24px;margin-right:auto;color:#fff;text-decoration:none}
+.logo span{color:var(--gold)}
+nav a.l{color:#f5dde6;text-decoration:none;padding:10px 4px;font-weight:600}nav a.l:hover{color:var(--gold)}
+.cartbtn{background:var(--gold);color:var(--plum)}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{font-size:17px;max-width:44ch;color:#ffe9df}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .ghost{color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-size:15px;color:#ffd9cc}
+.facts b{color:#fff;display:block;font-size:17px}
+.scene{width:100%;aspect-ratio:6/5}
+.flame{transform-origin:300px 250px;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.08) scaleX(.96)}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}html{scroll-behavior:auto}}
+.menu .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.search{flex:1 1 200px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dish svg{width:100%;height:110px;border-radius:10px}
+.dish .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font-weight:700;white-space:nowrap}
+.dish p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.tag{padding:1px 8px;border-radius:99px;background:light-dark(#fbe9d3,#43283a)}
+.veg{color:var(--ok);font-weight:700}
+.empty{color:var(--soft);padding:24px 0}
+aside.cart{position:sticky;top:84px;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:18px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{min-height:36px;min-width:36px;padding:0;background:light-dark(#f4e6dd,#43283a);color:var(--ink)}
+.sum{display:flex;justify-content:space-between;padding:4px 0;color:var(--soft)}.sum.t{color:var(--ink);font-weight:700;font-size:18px}
+form .f{display:grid;gap:4px;margin-top:10px}form label{font-weight:600;font-size:15px}
+form input,form select,form textarea{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.ticket{background:light-dark(#fff4de,#352030);border:2px dashed var(--gold);border-radius:12px;padding:14px;margin-top:12px}
+.steps{display:flex;gap:4px;margin-top:8px}.steps i{flex:1;height:8px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--ok)}
+.lookup{display:flex;gap:8px;margin-top:14px}.lookup input{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.book{background:var(--plum);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px}
+.book p{color:#e9cfdc}.book form{background:#fff;color:#2a1224;border-radius:16px;padding:20px}
+.book form input,.book form select,.book form textarea{background:#fffaf4;color:#2a1224;border-color:#ecdcd2}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin-top:18px}.hours b{white-space:nowrap}
+.login{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;max-width:520px}
+.login input{flex:1 1 200px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-family:"Rozha One",serif}.kpi span{color:var(--soft);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:light-dark(#f7ebe2,#352030);font-size:14px}
+td.n{text-align:right;white-space:nowrap}
+td select,td input{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+td input{width:90px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--soft)}
+footer{background:#2a1224;color:#e9cfdc}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--plum);color:#fff;padding:12px 20px;border-radius:12px;transition:transform .3s;z-index:50;max-width:90vw}
+.toast.show{transform:translateX(-50%)}.toast.bad{background:var(--red)}
+@media(max-width:900px){.menu .wrap{grid-template-columns:minmax(0,1fr)}aside.cart{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero .wrap,.book .wrap,.two{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+/* ---- Patel's Restaurant additions ---- */
+.hero{background:var(--plum)}
+.hero p{color:#f6dfe5}.facts{color:#f1c9d3}
+.today{display:inline-flex;gap:10px;align-items:baseline;background:var(--gold);color:#3a0d18;border-radius:12px;padding:8px 14px;margin-top:18px;font-weight:600}
+.today b{font-family:"Rozha One",serif;font-size:26px;font-weight:400}
+.diet{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.modes button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:0 6px}
+.modes button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.book{background:#3a0d18}
+/* staff pages */
+.staffbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.tbl{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:12px 14px;min-height:118px;display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px dashed var(--line)}
+.tbl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tbl .no{font-family:"Rozha One",serif;font-size:26px;line-height:1}
+.tbl .meta{font-size:13px;color:var(--soft)}
+.tbl .amt{margin-top:auto;font-weight:700;font-size:18px;white-space:nowrap}
+.tbl.busy{background:light-dark(#fff1d6,#3b2412);border:2px solid var(--gold)}
+.tbl.big{border-color:var(--red)}
+.tbl.sel{box-shadow:0 0 0 3px var(--plum)}
+.tbl .pill{align-self:flex-start;font-size:12px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--line)}
+.tbl.busy .pill{background:var(--gold);color:#3a0d18}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+.panel{position:sticky;top:84px;background:var(--card);border:2px solid var(--plum);border-radius:16px;padding:18px}
+.panel h3{margin-bottom:6px}
+.items .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.items .it .ctl{display:flex;gap:6px;align-items:center;grid-column:1/-1}
+.items .it select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.src{font-size:12px;padding:0 6px;border-radius:99px;background:light-dark(#e8f1df,#24351c);color:light-dark(#2f5d1c,#b7d99f)}
+.st-Served{color:var(--ok);font-weight:700}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) 70px auto;gap:6px;margin-top:10px}
+.addrow select,.addrow input{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+tfoot td{font-weight:700;background:light-dark(#f7ebe2,#352030)}
+.section{margin-top:28px}
+@media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}}
